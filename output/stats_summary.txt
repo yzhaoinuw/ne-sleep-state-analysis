@@ -1,0 +1,30 @@
+n = 7 mice (569, 578, 580, 588, 592, 600, 602); first 300 s skipped.
+NE = % dF/F (465 vs fitted 405, whole-recording fit); per-mouse mean over all seconds of each state.
+
+Mean ± SEM, % dF/F (raw | relative to NREM):
+  Wake    1.69 ± 0.35   |    2.06 ± 0.35
+  NREM   -0.37 ± 0.11   |    0.00 ± 0.00
+  REM    -4.56 ± 0.46   |   -4.19 ± 0.43
+
+One-way repeated-measures ANOVA: F(2,12) = 77.02, p = 1.4e-07
+Friedman (non-parametric check): chi2(2) = 14.00, p = 0.00091
+
+Post hoc, paired t-tests, Holm-corrected (stars on the figure); Wilcoxon signed-rank as a check:
+  Wake vs NREM   diff   2.06 ± 0.35  t =   5.83  p_holm = 0.0011 (**)  Wilcoxon p_holm = 0.047  [7/7 mice first > second]
+  NREM vs REM    diff   4.19 ± 0.43  t =   9.79  p_holm = 0.0002 (***)  Wilcoxon p_holm = 0.047  [7/7 mice first > second]
+  Wake vs REM    diff   6.25 ± 0.69  t =   9.00  p_holm = 0.00021 (***)  Wilcoxon p_holm = 0.047  [7/7 mice first > second]
+
+Sensitivity: dropping the first 30 s after every state change (NE lags state transitions):
+  Wake vs NREM   diff   2.59  p_holm = 0.0028
+  NREM vs REM    diff   4.21  p_holm = 0.00034
+  Wake vs REM    diff   6.80  p_holm = 0.00051
+
+Seconds per state per mouse:
+ mouse  n_Wake_s  n_NREM_s  n_REM_s
+   569      2531      8264     1041
+   578      6424      4973      712
+   580      4585      6885      753
+   588      4496      6480      925
+   592      3232      7470     1119
+   600      5940      5259      726
+   602      4004      6665     1076

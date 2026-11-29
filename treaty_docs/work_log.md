@@ -1,0 +1,59 @@
+# Work Log
+
+Prepend new session notes to the top of this file.
+
+Rotation policy: the live log holds at most the **5 most recent unique calendar dates**. When a new date would push the file past 5 unique dates, move the oldest 5 dates as a chunk into a new file at `work_log_archive/work_log_<earliest>_to_<latest>.md`. The live file always holds at most 5 unique dates; each archive file always holds exactly 5.
+
+If today's date already has a `## YYYY-MM-DD` header at the top, add a new `###` session subsection under it rather than starting a second `## YYYY-MM-DD` header for the same date.
+
+Update this log at the end of any substantive work session unless the user explicitly asks not to document it. **The log records decisions about the project, not the content of the work produced** — the diff already says what changed. See [Work Log Discipline](treaty_conventions.md#work-log-discipline) for what counts as substantive and what to skip.
+
+## 2026-11-29
+
+### Grant figure: NE level in Wake/NREM/REM; repo created (claude-opus-5-5, effort low)
+
+- Request (PI, by email via the user): NE level in Wake, NREM and REM for 5–6 control mice, a simple bar plot like her template (PNG on the user's Desktop, `~/Desktop/figure_demo`), basic stats, PDF/AI/SVG. She suggested normalizing to NREM.
+- Dataset chosen: saline mice of Mie's 2022 collection (`20231006_new_data_for_testing_the_model/Mie_newdata/preprocessed_data/`), found via the user's `wake-ne-analysis` repo. That repo's `data/mie_groups_20261021/` copies have relabeled wake (4/5); the originals with 0/1/2 scores are used here. 7 of 11 files kept: `sal_15` is an ACh sensor, and `sal_477/484/486` have no REM scored. All 7 kept rather than trimming to her "5–6".
+- "Normalize to NREM" = subtract the NREM mean. A ratio is meaningless because `ne` is ΔF/F against a whole-recording 405 fit, so NREM sits near 0. Both versions made; the user was told the plain ΔF/F figure is the more transparent one. Stats are identical for both.
+- Per-mouse means over all seconds of each state, first 300 s skipped (as in `wake-ne-analysis`). Stats on per-mouse values: RM ANOVA → paired t, Holm (on the figure); Friedman / Wilcoxon as checks. Sensitivity: dropping 30 s after each state change, because NE lags state transitions.
+- Result: Wake 1.69 ± 0.35, NREM −0.37 ± 0.11, REM −4.56 ± 0.46 % ΔF/F; Wake > NREM > REM in 7/7 mice; ANOVA F(2,12) = 77, p = 1.4e-7; pairwise Holm p 0.001 / 0.0002 / 0.0002. Unchanged in the 30-s sensitivity check.
+- Colours keep her yellow/blue/purple but are made more distinct: her blue and purple failed the colourblind check of the dataviz palette validator (deutan ΔE 2.8). New set passes (ΔE ≥ 10).
+- Started as a loose folder, then turned into this repo at the user's request (template v0.11.1, same answers as `GlucoseProjectFiberNE`, which stays on v0.10.0; treaty CLI in `~/.local/venvs/treaty` upgraded 0.10.0 → 0.11.1 to match). Script got CLI options and a single `load_recording` hook, because the PI may send new data.
+- Verification:
+  - `python -m pytest -q tests`: 3 passed
+  - `black -l 110 --check ne_by_state.py tests`: clean
+  - rerun of `ne_by_state.py` after the refactor: `stats_summary.txt` identical to the first run apart from the header line
+  - `~/.local/venvs/treaty/bin/treaty validate .`
+
+<!--
+Each session entry follows this shape:
+
+## YYYY-MM-DD
+
+### Short title for what was done (model + version, effort/thinking mode, token budget if known)
+
+- bullet describing what was added or changed
+- another bullet — keep them high-level and user/agent-facing, not implementation play-by-play
+- if relevant, intended profiling signal or measurement:
+  - what to look for in logs / output
+  - what numbers were observed
+- Verification:
+  - the exact command(s) that were actually run
+  - what passed / what was confirmed
+
+Model / effort / token info goes in the parentheses after the `###` title when available from the system. Use whatever the model or interface actually reports — do not estimate or hallucinate. Omit any field that the interface does not surface.
+
+- **Model**: the version string the interface reports (e.g. `grok-4.3`, `gpt-4o`, `claude-opus-4-7`).
+- **Effort / thinking mode**: the effort knob the interface reports (e.g. `high`, `low`, `extended thinking`). Omit if no such knob exists or its setting is not surfaced.
+- **Token budget**: **output tokens for the session** (output + thinking/reasoning tokens for models that report them separately, e.g. Claude with extended thinking). This is the cleanest cross-agent proxy for "amount produced." Omit if the interface does not surface a count.
+
+Purely human-driven work can use `(human)`. Mixed human + agent sessions can combine them, e.g. `(human + grok-4.3, high)`.
+
+Keep the parenthetical compact. Examples:
+- `(grok-4.3, high, ~18k out)`
+- `(gpt-4o, high, ~22k out)`
+- `(claude-opus-4-7, extended thinking, ~30k out)`
+- `(grok-4.3, low)`
+
+Newest entry goes on top. If the session did multiple distinct pieces of work, use multiple `###` subsections under one `##` date header.
+-->
