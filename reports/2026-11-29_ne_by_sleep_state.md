@@ -1,22 +1,22 @@
 # NE level in Wake, NREM and REM sleep: 7 saline control mice
 
-*2026-11-29. Code: [`ne_by_state.py`](../ne_by_state.py) (`python ne_by_state.py`). Results: [`output/`](../output/), all numbers in [`stats_summary.txt`](../output/stats_summary.txt). Made for the PI's grant figure.*
+*2026-11-29. Code: [`ne_by_state.py`](../ne_by_state.py) (`python ne_by_state.py`). Results: [`results/`](../results/) and [`figures/`](../figures/), all numbers in [`stats_summary.txt`](../results/stats_summary.txt). Made for the PI's grant figure.*
 
 ## Summary
 
 - **NE is highest in Wake, lower in NREM and lowest in REM, in every one of the 7 mice** (Figure 1).
 - **Two versions of the figure, same data and same stats:**
-  - **A. ΔF/F as is** ([`ne_by_state_dFF`](../output/ne_by_state_dFF.png)): each mouse's mean NE per state. Mean ± SEM, % ΔF/F: **Wake +1.7 ± 0.4, NREM −0.4 ± 0.1, REM −4.6 ± 0.5.** This is the data with no extra step, and the version we recommend.
-  - **B. Relative to NREM** ([`ne_by_state_relative_to_NREM`](../output/ne_by_state_relative_to_NREM.png)): made because the PI suggested normalizing to NREM. Each mouse's NREM mean is subtracted from all three of its states, so NREM is exactly 0: **Wake +2.1 ± 0.4, REM −4.2 ± 0.4.** It is a subtraction, not a division, because NREM is close to 0 in this signal (see [Data and method](#data-and-method)).
+  - **A. ΔF/F as is** ([`ne_by_state_dFF`](../figures/ne_by_state_dFF.png)): each mouse's mean NE per state. Mean ± SEM, % ΔF/F: **Wake +1.7 ± 0.4, NREM −0.4 ± 0.1, REM −4.6 ± 0.5.** This is the data with no extra step, and the version we recommend.
+  - **B. Relative to NREM** ([`ne_by_state_relative_to_NREM`](../figures/ne_by_state_relative_to_NREM.png)): made because the PI suggested normalizing to NREM. Each mouse's NREM mean is subtracted from all three of its states, so NREM is exactly 0: **Wake +2.1 ± 0.4, REM −4.2 ± 0.4.** It is a subtraction, not a division, because NREM is close to 0 in this signal (see [Data and method](#data-and-method)).
 - **All differences are significant.** Repeated-measures ANOVA<sup>[1](#1-repeated-measures-anova)</sup>: p = 1.4 × 10⁻⁷. Pairwise (paired t-tests, Holm-corrected<sup>[2](#2-holm-correction)</sup>): Wake vs. NREM p = 0.001 (\*\*), NREM vs. REM p = 0.0002 (\*\*\*), Wake vs. REM p = 0.0002 (\*\*\*).
 - The drop into REM is about twice the size of the Wake–NREM step.
 - **The result is robust.** Non-parametric tests<sup>[3](#3-non-parametric-checks-friedman-and-wilcoxon)</sup> agree, and leaving out the 30 s after each state change (NE takes a few seconds to follow the state) gives the same answer.
 
 | A. ΔF/F as is | B. Relative to NREM |
 |---|---|
-| ![NE by state, ΔF/F](../output/ne_by_state_dFF.png) | ![NE by state, relative to NREM](../output/ne_by_state_relative_to_NREM.png) |
+| ![NE by state, ΔF/F](../figures/ne_by_state_dFF.png) | ![NE by state, relative to NREM](../figures/ne_by_state_relative_to_NREM.png) |
 
-*Figure 1. Mean NE in each state, as ΔF/F (A) and with each mouse's NREM mean subtracted (B). Bars: mean ± SEM over mice. Squares: one mouse, connected across states. Stars: paired t-tests, Holm-corrected, identical in A and B. Vector versions for the grant: A as [PDF](../output/ne_by_state_dFF.pdf) / [SVG](../output/ne_by_state_dFF.svg), B as [PDF](../output/ne_by_state_relative_to_NREM.pdf) / [SVG](../output/ne_by_state_relative_to_NREM.svg); text stays editable in Illustrator.*
+*Figure 1. Mean NE in each state, as ΔF/F (A) and with each mouse's NREM mean subtracted (B). Bars: mean ± SEM over mice. Squares: one mouse, connected across states. Stars: paired t-tests, Holm-corrected, identical in A and B. Vector versions for the grant: A as [PDF](../figures/ne_by_state_dFF.pdf) / [SVG](../figures/ne_by_state_dFF.svg), B as [PDF](../figures/ne_by_state_relative_to_NREM.pdf) / [SVG](../figures/ne_by_state_relative_to_NREM.svg); text stays editable in Illustrator.*
 
 ## Data and method
 
@@ -33,7 +33,7 @@
 
 ## Results
 
-**Table 1. Mean NE per mouse, % ΔF/F.** Full precision and seconds per state: [`ne_by_state_per_mouse.csv`](../output/ne_by_state_per_mouse.csv).
+**Table 1. Mean NE per mouse, % ΔF/F.** Full precision and seconds per state: [`ne_by_state_per_mouse.csv`](../results/ne_by_state_per_mouse.csv).
 
 | Mouse | Wake | NREM | REM |
 |---|---|---|---|
@@ -46,7 +46,7 @@
 | 602 | +1.8 | −0.3 | −3.1 |
 | **Mean ± SEM** | **+1.7 ± 0.4** | **−0.4 ± 0.1** | **−4.6 ± 0.5** |
 
-**Table 2. Pairwise differences** (first state minus second, mean ± SEM over mice). All test results: [`ne_by_state_pairwise_stats.csv`](../output/ne_by_state_pairwise_stats.csv).
+**Table 2. Pairwise differences** (first state minus second, mean ± SEM over mice). All test results: [`ne_by_state_pairwise_stats.csv`](../results/ne_by_state_pairwise_stats.csv).
 
 | Comparison | Difference, % ΔF/F | Range over mice | Mice in this direction | Holm p (paired t) |
 |---|---|---|---|---|
@@ -54,7 +54,7 @@
 | NREM vs. REM | +4.2 ± 0.4 | +2.7 to +5.4 | 7 / 7 | 0.0002 |
 | Wake vs. REM | +6.3 ± 0.7 | +3.9 to +9.2 | 7 / 7 | 0.0002 |
 
-Checks (details in [`stats_summary.txt`](../output/stats_summary.txt)):
+Checks (details in [`stats_summary.txt`](../results/stats_summary.txt)):
 
 - **Friedman:** p = 0.0009. **Wilcoxon, Holm-corrected:** p = 0.047 for each pair. With 7 mice that is the smallest p this test can give, so it can't show more than one star.
 - **Leaving out 30 s after each state change:** differences +2.6, +4.2, +6.8 % ΔF/F, all p < 0.003.

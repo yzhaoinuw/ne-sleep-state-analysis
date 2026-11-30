@@ -8,6 +8,18 @@ If today's date already has a `## YYYY-MM-DD` header at the top, add a new `###`
 
 Update this log at the end of any substantive work session unless the user explicitly asks not to document it. **The log records decisions about the project, not the content of the work produced** — the diff already says what changed. See [Work Log Discipline](treaty_conventions.md#work-log-discipline) for what counts as substantive and what to skip.
 
+## 2026-11-30
+
+### `output/` split into `results/` and `figures/` (claude-opus-5-5, effort low)
+
+- User found `output/` too generic. Tables and `stats_summary.txt` now go to `results/`, PDF/SVG/PNG to `figures/`; files moved with `git mv`, so history follows them.
+- `--out DIR` replaced by `--dataset NAME`, which writes to `results/NAME/` and `figures/NAME/`. Default (no name) is the top level of both folders. Chosen so a new dataset keeps the same split without two path flags.
+- Links in the report, README, project overview, AGENTS.md and next steps now point to the new places. Every relative link was checked to exist.
+- Regenerating with the default settings leaves the CSVs and `stats_summary.txt` byte-identical. The PDF/SVG differ only in creation date and random clip-path IDs, so the committed figure files were kept.
+- Verification:
+  - `python ne_by_state.py`; `python -m pytest -q tests` (3 passed); `black -l 110 --check ne_by_state.py tests`
+  - `~/.local/venvs/treaty/bin/treaty validate .`
+
 ## 2026-11-29
 
 ### Executive report; remote added (claude-opus-5-5, effort low)

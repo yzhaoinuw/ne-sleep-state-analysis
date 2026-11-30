@@ -4,20 +4,20 @@ Bar figure and basic statistics of norepinephrine (GRAB-NE fiber photometry) lev
 
 ## Current result (7 saline control mice)
 
-NE is highest in Wake, lower in NREM and lowest in REM in all 7 mice (repeated-measures ANOVA p = 1.4e-7; every pairwise difference p ≤ 0.001, paired t-tests, Holm-corrected). Full numbers: [`output/stats_summary.txt`](output/stats_summary.txt). Short write-up: [`reports/2026-11-29_ne_by_sleep_state.md`](reports/2026-11-29_ne_by_sleep_state.md).
+NE is highest in Wake, lower in NREM and lowest in REM in all 7 mice (repeated-measures ANOVA p = 1.4e-7; every pairwise difference p ≤ 0.001, paired t-tests, Holm-corrected). Full numbers: [`results/stats_summary.txt`](results/stats_summary.txt). Short write-up: [`reports/2026-11-29_ne_by_sleep_state.md`](reports/2026-11-29_ne_by_sleep_state.md).
 
 | Figure | Files |
 |---|---|
-| ΔF/F (%) per state | `output/ne_by_state_dFF.{pdf,svg,png}` |
-| Same, relative to NREM (NREM mean subtracted) | `output/ne_by_state_relative_to_NREM.{pdf,svg,png}` |
+| ΔF/F (%) per state | `figures/ne_by_state_dFF.{pdf,svg,png}` |
+| Same, relative to NREM (NREM mean subtracted) | `figures/ne_by_state_relative_to_NREM.{pdf,svg,png}` |
 
-Per-mouse values: `output/ne_by_state_per_mouse.csv`. Pairwise tests: `output/ne_by_state_pairwise_stats.csv`.
+Per-mouse values: `results/ne_by_state_per_mouse.csv`. Pairwise tests: `results/ne_by_state_pairwise_stats.csv`.
 
 ## Run
 
 ```
 module load miniforge3/25.11.0-1 && conda activate glucose_ne_spectra
-python ne_by_state.py                       # default dataset -> output/
+python ne_by_state.py                       # default dataset -> results/ + figures/
 python ne_by_state.py --help                # options for another dataset
 python -m pytest -q tests
 ```

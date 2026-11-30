@@ -14,7 +14,7 @@ One script, [`ne_by_state.py`](ne_by_state.py), goes from per-mouse `.mat` files
 
 [`ne_by_state.py`](ne_by_state.py), `main()`
 
-- CLI options: `--src` (data folder), `--pattern` (file name with `{mouse}`), `--mice`, `--skip-s` (start of recording dropped, default 300 s), `--guard-s` (sensitivity check, default 30 s), `--out`.
+- CLI options: `--src` (data folder), `--pattern` (file name with `{mouse}`), `--mice`, `--skip-s` (start of recording dropped, default 300 s), `--guard-s` (sensitivity check, default 30 s), `--dataset` (subfolder under `results/` and `figures/` for another dataset).
 - Stops with an error if any mouse lacks one of the three states.
 
 ### 2. Pipeline steps (all in `ne_by_state.py`)
@@ -35,7 +35,8 @@ ne-sleep-state-analysis/
 |- README.md
 |- ne_by_state.py            # the whole analysis
 |- tests/test_ne_by_state.py
-|- output/                   # figures + CSV + stats_summary.txt (tracked)
+|- results/                  # CSV tables + stats_summary.txt (tracked)
+|- figures/                  # PDF/SVG/PNG figures (tracked)
 |- reports/                  # dated write-ups of results (Markdown)
 |- treaty_docs/
 |  |- treaty_conventions.md
@@ -60,11 +61,11 @@ ne-sleep-state-analysis/
 
 ### Authored — hand-edit these
 
-- [`ne_by_state.py`](ne_by_state.py): generates everything in `output/`.
+- [`ne_by_state.py`](ne_by_state.py): generates everything in `results/` and `figures/`.
 
 ### Derived — never hand-edit; regenerate instead
 
-- [`output/`](output/): regenerate with `python ne_by_state.py` (or with `--out` for another dataset). Figure tweaks the PI asks for go in `plot`, not in Illustrator.
+- [`results/`](results/) and [`figures/`](figures/): regenerate with `python ne_by_state.py` (or with `--dataset NAME` for another dataset, which writes to `results/NAME/` and `figures/NAME/`). Figure tweaks the PI asks for go in `plot`, not in Illustrator.
 - [`.copier-answers.yml`](.copier-answers.yml): written by `treaty init` / `treaty update`.
 
 ## Tests And Fixtures
@@ -88,7 +89,7 @@ Raw sources (TDT tanks, Viewpoint `.exp`, sleep-score `.xlsx`) are in `.../Mie_n
 ## Practical Mental Model
 
 1. [`README.md`](README.md)
-2. [`output/stats_summary.txt`](output/stats_summary.txt): the current numbers
+2. [`results/stats_summary.txt`](results/stats_summary.txt): the current numbers
 3. [`ne_by_state.py`](ne_by_state.py), top docstring and then `main`
 4. [`treaty_docs/next_steps.md`](treaty_docs/next_steps.md)
 

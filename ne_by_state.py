@@ -12,7 +12,8 @@ NREM would divide by ~0). Within-mouse stats are identical for raw and NREM-subt
 
 New data in another format: adapt `load_recording` only; everything downstream takes (ne, fs, scores).
 
-Usage: python ne_by_state.py [--src DIR] [--pattern 'sal_{mouse}.mat'] [--mice 569 578 ...] [--out DIR]
+Usage: python ne_by_state.py [--src DIR] [--pattern 'sal_{mouse}.mat'] [--mice 569 578 ...] [--dataset NAME]
+Writes stats tables to results/ and figures to figures/ (or results/NAME/ and figures/NAME/).
 """
 
 import argparse
@@ -194,9 +195,14 @@ def main(argv=None):
     ap.add_argument(
         "--guard-s", type=int, default=30, help="sensitivity check: s dropped after state changes"
     )
-    ap.add_argument("--out", type=Path, default=Path(__file__).parent / "output")
+    ap.add_argument(
+        "--dataset", default="", help="subfolder name under results/ and figures/ for a non-default dataset"
+    )
     args = ap.parse_args(argv)
-    args.out.mkdir(parents=True, exist_ok=True)
+    root = Path(__file__).parent
+    res_dir, fig_dir = root / "results" / args.dataset, root / "figures" / args.dataset
+    res_dir.mkdir(parents=True, exist_ok=True)
+    fig_dir.mkdir(parents=True, exist_ok=True)
 
     per_mouse, guarded = [], []
     for mid in args.mice:
@@ -207,18 +213,18 @@ def main(argv=None):
     missing = df[df[list(STATES.values())].isna().any(axis=1)]
     if len(missing):
         raise SystemExit(f"Mice missing a state, drop them with --mice: {missing.mouse.tolist()}")
-    df.to_csv(args.out / "ne_by_state_per_mouse.csv", index=False, float_format="%.4f")
+    df.to_csv(res_dir / "ne_by_state_per_mouse.csv", index=False, float_format="%.4f")
 
     aov, fried, pw = run_stats(df)
-    pw.to_csv(args.out / "ne_by_state_pairwise_stats.csv", index=False, float_format="%.6g")
+    pw.to_csv(res_dir / "ne_by_state_pairwise_stats.csv", index=False, float_format="%.6g")
     _, _, pw_guard = run_stats(dg)
 
     lines = summary_lines(df, aov, fried, pw, pw_guard, args.mice, args.skip_s, args.guard_s)
-    (args.out / "stats_summary.txt").write_text("\n".join(lines) + "\n")
+    (res_dir / "stats_summary.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
-    plot(df, pw, relative=True, path_stem=args.out / "ne_by_state_relative_to_NREM")
-    plot(df, pw, relative=False, path_stem=args.out / "ne_by_state_dFF")
+    plot(df, pw, relative=True, path_stem=fig_dir / "ne_by_state_relative_to_NREM")
+    plot(df, pw, relative=False, path_stem=fig_dir / "ne_by_state_dFF")
 
 
 if __name__ == "__main__":
