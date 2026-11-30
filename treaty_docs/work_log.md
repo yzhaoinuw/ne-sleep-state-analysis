@@ -16,7 +16,7 @@ Update this log at the end of any substantive work session unless the user expli
 - Short report in `reports/2026-11-29_ne_by_sleep_state.md`, following the `GlucoseProjectFiberNE/reports/` style (dated file, header line naming code/commit/results, Summary → method → results → caveats → next steps). Written in plain terms for the PI; recommends the plain ΔF/F figure.
 - No analysis change; numbers taken from `output/` as produced at `0144ff1`.
 - Revised on user feedback: both figure versions (ΔF/F and relative to NREM) now in the Summary side by side, with how B came about; the reason for subtracting rather than dividing is spelled out with the per-mouse ratios; the injection caveat explains what being "in Wake" means. Checked the raw TDT tanks (`StoresListing.txt`, stores 405/465/560/Fi/Pu1/Tick) and `saline_injections.m`: no injection marker anywhere, so injection times would have to come from Mie.
-- Added a plain-language appendix of terms (dF/F, SEM, p-values/stars, RM ANOVA, paired t, Holm, Friedman/Wilcoxon, one value per mouse), linked from numbered superscripts at each term's first use; the user asked for Holm and invited other entries. Keep future reports' stats terms explained the same way.
+- Added a plain-language appendix of terms, linked from numbered superscripts at each term's first use. The user kept only RM ANOVA, Holm and Friedman/Wilcoxon; dF/F, SEM, p-values, paired t and one-value-per-mouse were judged too basic for the readers. Every mention of a file, figure or commit in the report is now a clickable link.
 - Verification:
   - `~/.local/venvs/treaty/bin/treaty validate .`
 
