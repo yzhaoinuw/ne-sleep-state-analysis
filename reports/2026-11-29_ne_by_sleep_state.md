@@ -1,6 +1,6 @@
 # NE level in Wake, NREM and REM sleep: 7 saline control mice
 
-*2026-11-29. Code: [`ne_by_state.py`](../ne_by_state.py) (`python ne_by_state.py`), results made at commit [`0144ff1`](https://github.com/yzhaoinuw/ne-sleep-state-analysis/commit/0144ff1). Results: [`output/`](../output/), all numbers in [`stats_summary.txt`](../output/stats_summary.txt). Made for the PI's grant figure.*
+*2026-11-29. Code: [`ne_by_state.py`](../ne_by_state.py) (`python ne_by_state.py`). Results: [`output/`](../output/), all numbers in [`stats_summary.txt`](../output/stats_summary.txt). Made for the PI's grant figure.*
 
 ## Summary
 
