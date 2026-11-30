@@ -23,7 +23,11 @@
 - **Mice:** 7 saline-injected mice from Mie's 2022 GRAB-NE fiber photometry collection with EEG/EMG sleep scoring (569, 578, 580, 588, 592, 600, 602). Of the 11 saline files, 4 were left out: one records ACh, not NE (`sal_15`), and three have no REM scored (`sal_477/484/486`). Source: `20231006_new_data_for_testing_the_model/Mie_newdata/preprocessed_data/`, read in place.
 - **Recordings:** about 3.3 h analysed per mouse. Across mice, 37% of the time is Wake, 55% NREM and 8% REM (700–1,100 s of REM per mouse).
 - **NE signal:** ΔF/F (%) of the 465 channel against the 405 channel fitted over the whole recording. So 0 is each recording's own average, not a biological zero. That is why NREM sits slightly below 0.
-- **Why "relative to NREM" is a subtraction.** Dividing by NREM would mean dividing by a small number near 0 (−0.08 to −0.93 % across mice) that is also negative. The ratios come out with the wrong sign and are set mostly by how close each mouse's NREM happens to be to 0: Wake ÷ NREM ranges from −1.3 (#600) to −15 (#580), although their Wake–NREM differences (+2.2 and +1.3 %) are less than 2× apart. ΔF/F is already a % change, so subtracting NREM gives "% above or below NREM" directly. A true ratio would need the raw fluorescence, not ΔF/F.
+- **Why "relative to NREM" is a subtraction, not a division.** Because 0 is the recording's average and not "no NE", NREM sits close to 0 and slightly below it (−0.08 to −0.93 % across mice). Dividing by it means dividing by a small negative number:
+  - **Wrong sign:** Wake ÷ NREM comes out negative and REM ÷ NREM positive.
+  - **Arbitrary size:** each ratio mostly reflects how close that mouse's NREM happens to be to 0. Wake ÷ NREM is −1.3 in #600 and −15 in #580: 11× apart, although their Wake–NREM differences (+2.2 and +1.3 %) are less than 2× apart.
+
+  ΔF/F is already a % change, so subtracting NREM gives "% above or below NREM" directly, which is how we read "normalize to NREM". A true ratio would need the raw fluorescence, not ΔF/F.
 - **Per mouse:** NE is averaged over every second scored as each state. The first 5 min are skipped, as in our other NE analyses.
 - **Stats on one value per mouse** (never on seconds): repeated-measures ANOVA, then paired t-tests with Holm correction. Friedman and Wilcoxon signed-rank tests as checks.
 
