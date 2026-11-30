@@ -15,6 +15,7 @@ Update this log at the end of any substantive work session unless the user expli
 - Project renamed by the user to `ne-sleep-state-analysis`; GitHub remote `origin` added at the user's request and `main` pushed. The GitHub repo is public, like the sibling analysis repos; AGENTS.md updated to say only code, `output/` and `reports/` go there.
 - Short report in `reports/2026-11-29_ne_by_sleep_state.md`, following the `GlucoseProjectFiberNE/reports/` style (dated file, header line naming code/commit/results, Summary → method → results → caveats → next steps). Written in plain terms for the PI; recommends the plain ΔF/F figure.
 - No analysis change; numbers taken from `output/` as produced at `0144ff1`.
+- Revised on user feedback: both figure versions (ΔF/F and relative to NREM) now in the Summary side by side, with how B came about; the reason for subtracting rather than dividing is spelled out with the per-mouse ratios; the injection caveat explains what being "in Wake" means. Checked the raw TDT tanks (`StoresListing.txt`, stores 405/465/560/Fi/Pu1/Tick) and `saline_injections.m`: no injection marker anywhere, so injection times would have to come from Mie.
 - Verification:
   - `~/.local/venvs/treaty/bin/treaty validate .`
 

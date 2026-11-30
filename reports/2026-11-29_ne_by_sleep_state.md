@@ -5,20 +5,25 @@
 ## Summary
 
 - **NE is highest in Wake, lower in NREM and lowest in REM, in every one of the 7 mice** (Figure 1).
-- Mean ± SEM, % ΔF/F: **Wake +1.7 ± 0.4, NREM −0.4 ± 0.1, REM −4.6 ± 0.5.** Relative to NREM: Wake +2.1, REM −4.2.
+- **Two versions of the figure, same data and same stats:**
+  - **A. ΔF/F as is** (`output/ne_by_state_dFF`): each mouse's mean NE per state. Mean ± SEM, % ΔF/F: **Wake +1.7 ± 0.4, NREM −0.4 ± 0.1, REM −4.6 ± 0.5.** This is the data with no extra step, and the version we recommend.
+  - **B. Relative to NREM** (`output/ne_by_state_relative_to_NREM`): made because the PI suggested normalizing to NREM. Each mouse's NREM mean is subtracted from all three of its states, so NREM is exactly 0: **Wake +2.1 ± 0.4, REM −4.2 ± 0.4.** It is a subtraction, not a division, because NREM is close to 0 in this signal (see [Data and method](#data-and-method)).
 - **All differences are significant.** Repeated-measures ANOVA p = 1.4 × 10⁻⁷. Pairwise (paired t-tests, Holm-corrected): Wake vs. NREM p = 0.001 (\*\*), NREM vs. REM p = 0.0002 (\*\*\*), Wake vs. REM p = 0.0002 (\*\*\*).
 - The drop into REM is about twice the size of the Wake–NREM step.
 - **The result is robust.** Non-parametric tests agree, and leaving out the 30 s after each state change (NE takes a few seconds to follow the state) gives the same answer.
 
-![NE by state](../output/ne_by_state_dFF.png)
+| A. ΔF/F as is | B. Relative to NREM |
+|---|---|
+| ![NE by state, ΔF/F](../output/ne_by_state_dFF.png) | ![NE by state, relative to NREM](../output/ne_by_state_relative_to_NREM.png) |
 
-*Figure 1. Mean NE in each state. Bars: mean ± SEM over mice. Squares: one mouse, connected across states. Stars: paired t-tests, Holm-corrected. Vector versions for the grant: `output/ne_by_state_dFF.{pdf,svg}`; text stays editable in Illustrator.*
+*Figure 1. Mean NE in each state, as ΔF/F (A) and with each mouse's NREM mean subtracted (B). Bars: mean ± SEM over mice. Squares: one mouse, connected across states. Stars: paired t-tests, Holm-corrected, identical in A and B. Vector versions for the grant: `output/ne_by_state_dFF.{pdf,svg}` and `output/ne_by_state_relative_to_NREM.{pdf,svg}`; text stays editable in Illustrator.*
 
 ## Data and method
 
 - **Mice:** 7 saline-injected mice from Mie's 2022 GRAB-NE fiber photometry collection with EEG/EMG sleep scoring (569, 578, 580, 588, 592, 600, 602). Of the 11 saline files, 4 were left out: one records ACh, not NE (`sal_15`), and three have no REM scored (`sal_477/484/486`). Source: `20231006_new_data_for_testing_the_model/Mie_newdata/preprocessed_data/`, read in place.
 - **Recordings:** about 3.3 h analysed per mouse. Across mice, 37% of the time is Wake, 55% NREM and 8% REM (700–1,100 s of REM per mouse).
 - **NE signal:** ΔF/F (%) of the 465 channel against the 405 channel fitted over the whole recording. So 0 is each recording's own average, not a biological zero. That is why NREM sits slightly below 0.
+- **Why "relative to NREM" is a subtraction.** Dividing by NREM would mean dividing by a small number near 0 (−0.08 to −0.93 % across mice) that is also negative. The ratios come out with the wrong sign and are set mostly by how close each mouse's NREM happens to be to 0: Wake ÷ NREM ranges from −1.3 (#600) to −15 (#580), although their Wake–NREM differences (+2.2 and +1.3 %) are less than 2× apart. ΔF/F is already a % change, so subtracting NREM gives "% above or below NREM" directly. A true ratio would need the raw fluorescence, not ΔF/F.
 - **Per mouse:** NE is averaged over every second scored as each state. The first 5 min are skipped, as in our other NE analyses.
 - **Stats on one value per mouse** (never on seconds): repeated-measures ANOVA, then paired t-tests with Holm correction. Friedman and Wilcoxon signed-rank tests as checks.
 
@@ -50,13 +55,11 @@ Checks:
 - **Friedman:** p = 0.0009. **Wilcoxon, Holm-corrected:** p = 0.047 for each pair. With 7 mice that is the smallest p this test can give, so it can't show more than one star.
 - **Leaving out 30 s after each state change:** differences +2.6, +4.2, +6.8 % ΔF/F, all p < 0.003.
 
-**Two versions of the figure.** `ne_by_state_dFF` shows ΔF/F as is (Figure 1). `ne_by_state_relative_to_NREM` subtracts each mouse's NREM mean, so NREM is exactly 0. Stats are identical. We recommend the first, as it shows the data without an extra step. "Relative to NREM" means a difference, not a ratio: NREM is close to 0, so dividing by it would not give sensible numbers.
-
 ## Caveats
 
 - **ΔF/F is relative to each recording's average,** so the figure shows differences between states, not absolute NE levels. Comparing absolute NE between mice or groups would need another normalization.
 - **These saline sessions are the controls of a diphenhydramine (DPH) experiment,** and most of these mice were also in the ChR2 opto group. Whether that matters for calling them "control" is not confirmed.
-- **The saline injection, if it fell in the recording, is counted as Wake.** Its time isn't in the files, so it can't be cut out.
+- **The saline injection may be inside the Wake average.** In these sessions each mouse got a saline injection, which means handling and a brief stress, so NE is likely high for a while afterwards. The mouse is awake then, so those minutes are scored Wake and enter the Wake mean like any other Wake second. Whether the injection fell inside the analysed recording, and when, is not recorded: the files and the raw recordings have no injection marker. If it is inside, it would push Wake NE up a little. The Wake > NREM difference is present in all 7 mice, so it is unlikely to come only from this, but it can't be ruled out without the injection times.
 - n = 7 mice; sex not recorded in the files.
 
 ## Next steps
