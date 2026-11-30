@@ -14,7 +14,7 @@ Other sections below are background or paused; treat them as reference unless a 
 
 ## Grant figure: NE by sleep state (claude-opus-5-5, effort low)
 
-Status: first version done 2026-11-29 (`output/`), not yet sent to the PI.
+Status: first version done 2026-11-29 (`output/`); executive report in `reports/2026-11-29_ne_by_sleep_state.md`. Not yet sent to the PI.
 
 Remaining work:
 

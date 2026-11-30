@@ -4,7 +4,7 @@ Bar figure and basic statistics of norepinephrine (GRAB-NE fiber photometry) lev
 
 ## Current result (7 saline control mice)
 
-NE is highest in Wake, lower in NREM and lowest in REM in all 7 mice (repeated-measures ANOVA p = 1.4e-7; every pairwise difference p ≤ 0.001, paired t-tests, Holm-corrected). Full numbers: [`output/stats_summary.txt`](output/stats_summary.txt).
+NE is highest in Wake, lower in NREM and lowest in REM in all 7 mice (repeated-measures ANOVA p = 1.4e-7; every pairwise difference p ≤ 0.001, paired t-tests, Holm-corrected). Full numbers: [`output/stats_summary.txt`](output/stats_summary.txt). Short write-up: [`reports/2026-11-29_ne_by_sleep_state.md`](reports/2026-11-29_ne_by_sleep_state.md).
 
 | Figure | Files |
 |---|---|

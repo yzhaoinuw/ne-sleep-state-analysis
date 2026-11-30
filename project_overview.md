@@ -28,7 +28,7 @@ One script, [`ne_by_state.py`](ne_by_state.py), goes from per-mouse `.mat` files
 ## Repo Structure Map
 
 ```text
-grant_ne_sleep_states/
+ne-sleep-state-analysis/
 |- AGENTS.md
 |- CLAUDE.md                 # pointer to AGENTS.md
 |- project_overview.md
@@ -36,6 +36,7 @@ grant_ne_sleep_states/
 |- ne_by_state.py            # the whole analysis
 |- tests/test_ne_by_state.py
 |- output/                   # figures + CSV + stats_summary.txt (tracked)
+|- reports/                  # dated write-ups of results (Markdown)
 |- treaty_docs/
 |  |- treaty_conventions.md
 |  |- next_steps.md

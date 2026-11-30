@@ -10,6 +10,14 @@ Update this log at the end of any substantive work session unless the user expli
 
 ## 2026-11-29
 
+### Executive report; remote added (claude-opus-5-5, effort low)
+
+- Project renamed by the user to `ne-sleep-state-analysis`; GitHub remote `origin` added at the user's request and `main` pushed. The GitHub repo is public, like the sibling analysis repos; AGENTS.md updated to say only code, `output/` and `reports/` go there.
+- Short report in `reports/2026-11-29_ne_by_sleep_state.md`, following the `GlucoseProjectFiberNE/reports/` style (dated file, header line naming code/commit/results, Summary → method → results → caveats → next steps). Written in plain terms for the PI; recommends the plain ΔF/F figure.
+- No analysis change; numbers taken from `output/` as produced at `0144ff1`.
+- Verification:
+  - `~/.local/venvs/treaty/bin/treaty validate .`
+
 ### Grant figure: NE level in Wake/NREM/REM; repo created (claude-opus-5-5, effort low)
 
 - Request (PI, by email via the user): NE level in Wake, NREM and REM for 5–6 control mice, a simple bar plot like her template (PNG on the user's Desktop, `~/Desktop/figure_demo`), basic stats, PDF/AI/SVG. She suggested normalizing to NREM.
